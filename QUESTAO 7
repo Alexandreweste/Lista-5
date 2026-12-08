@@ -1,0 +1,145 @@
+#include <stdio.h>
+
+/*
+Autor:Alexandre
+7. Desenvolver um programa que apresente o menu de opções a seguir:
+
+Menu de opções:
+
+Média aritmética
+Média ponderada
+Sair
+O programa deve realizar as seguintes ações para cada uma das opções do menu:
+
+Na opção 1: receber duas notas, calcular e mostrar a média aritmética.
+
+Na opção 2: receber três notas e seus respectivos pesos, calcular e mostrar a média
+
+ponderada.
+
+Na opção 3: sair do programa.
+*/
+
+int lerOpcaoMenu()
+{
+    int opcao;
+
+    printf("\nMenu de opcoes:\n");
+    printf("1. Media aritmetica\n");
+    printf("2. Media ponderada\n");
+    printf("3. Sair\n");
+    printf("Escolha uma opcao: ");
+    scanf("%i", &opcao);
+
+    return opcao;
+}
+
+
+float lerNota(int numeroNota)
+{
+    float nota;
+
+    do
+    {
+        printf("Informe a nota %i: ", numeroNota);
+        scanf("%f", &nota);
+
+        if (nota < 0)
+        {
+            printf("A nota deve ser NAO NEGATIVA!!\n");
+        }
+
+    } while (nota < 0);
+
+    return nota;
+}
+
+
+float lerPeso(int numeroPeso)
+{
+    float peso;
+
+    do
+    {
+        printf("Informe o peso %i: ", numeroPeso);
+        scanf("%f", &peso);
+
+        if (peso <= 0)
+        {
+            printf("O peso deve ser POSITIVO (maior que zero)!!\n");
+        }
+
+    } while (peso <= 0);
+
+    return peso;
+}
+
+
+float calcularMediaAritmetica(float n1, float n2)
+{
+    return (n1 + n2) / 2.0;
+}
+
+float calcularMediaPonderada(float n1, float p1, float n2, float p2, float n3, float p3)
+{
+    return (n1 * p1 + n2 * p2 + n3 * p3) / (p1 + p2 + p3);
+}
+
+void resultado(float media)
+{
+    printf("Media calculada: %.2f\n", media);
+}
+
+int main()
+{
+    int opcao;
+    float n1, n2, n3, p1, p2, p3, media;
+
+    do
+    {
+
+        opcao = lerOpcaoMenu();
+
+        if (opcao == 1)
+        {
+
+            n1 = lerNota(1);
+            n2 = lerNota(2);
+
+            // computacao
+            media = calcularMediaAritmetica(n1, n2);
+
+            // resultado
+            resultado(media);
+        }
+        else if (opcao == 2)
+        {
+            // entrada de dados
+            n1 = lerNota(1);
+            p1 = lerPeso(1);
+
+            n2 = lerNota(2);
+            p2 = lerPeso(2);
+
+            n3 = lerNota(3);
+            p3 = lerPeso(3);
+
+            // computacao
+            media = calcularMediaPonderada(n1, p1, n2, p2, n3, p3);
+
+            // resultado
+            resultado(media);
+        }
+        else if (opcao == 3)
+        {
+            printf("Encerrando o programa...\n");
+        }
+        else
+        {
+            printf("Opcao invalida!! Escolha 1, 2 ou 3.\n");
+        }
+
+    } while (opcao != 3);
+
+    return 0;
+}
