@@ -1,145 +1,72 @@
 #include <stdio.h>
-
 /*
-Autor:Alexandre
-7. Desenvolver um programa que apresente o menu de opções a seguir:
+Autor: Alexandre
+Desenvolva um programa que receba dois inteiros (obrigatoriamente positivos) e mostre o
 
-Menu de opções:
-
-Média aritmética
-Média ponderada
-Sair
-O programa deve realizar as seguintes ações para cada uma das opções do menu:
-
-Na opção 1: receber duas notas, calcular e mostrar a média aritmética.
-
-Na opção 2: receber três notas e seus respectivos pesos, calcular e mostrar a média
-
-ponderada.
-
-Na opção 3: sair do programa.
+MDC (máximo divisor comum) e o MMC (mínimo múltiplo comum) desses números.
 */
 
-int lerOpcaoMenu()
+int lerNumPositivo(char nomeVar)
 {
-    int opcao;
-
-    printf("\nMenu de opcoes:\n");
-    printf("1. Media aritmetica\n");
-    printf("2. Media ponderada\n");
-    printf("3. Sair\n");
-    printf("Escolha uma opcao: ");
-    scanf("%i", &opcao);
-
-    return opcao;
-}
-
-
-float lerNota(int numeroNota)
-{
-    float nota;
+    int valor;
 
     do
     {
-        printf("Informe a nota %i: ", numeroNota);
-        scanf("%f", &nota);
+        printf("Informe %c: ", nomeVar);
+        scanf("%i", &valor);
 
-        if (nota < 0)
+        if (valor <= 0)
         {
-            printf("A nota deve ser NAO NEGATIVA!!\n");
+            printf("%c deve tem que ser positivo \n", nomeVar);
         }
 
-    } while (nota < 0);
+    } while (valor <= 0);
 
-    return nota;
+    return valor;
 }
 
 
-float lerPeso(int numeroPeso)
+int calcularMDC(int a, int b)
 {
-    float peso;
+    int resto;
 
-    do
+    while (b != 0)
     {
-        printf("Informe o peso %i: ", numeroPeso);
-        scanf("%f", &peso);
+        resto = a % b;
+        a = b;
+        b = resto;
+    }
 
-        if (peso <= 0)
-        {
-            printf("O peso deve ser POSITIVO (maior que zero)!!\n");
-        }
-
-    } while (peso <= 0);
-
-    return peso;
+    return a;
 }
 
 
-float calcularMediaAritmetica(float n1, float n2)
+int calcularMMC(int a, int b, int mdc)
 {
-    return (n1 + n2) / 2.0;
+    return (a / mdc) * b;
 }
 
-float calcularMediaPonderada(float n1, float p1, float n2, float p2, float n3, float p3)
-{
-    return (n1 * p1 + n2 * p2 + n3 * p3) / (p1 + p2 + p3);
-}
 
-void resultado(float media)
+void resultado(int x, int y, int mdc, int mmc)
 {
-    printf("Media calculada: %.2f\n", media);
+    printf("\nMDC(%i, %i) = %i\n", x, y, mdc);
+    printf("MMC(%i, %i) = %i\n", x, y, mmc);
 }
 
 int main()
 {
-    int opcao;
-    float n1, n2, n3, p1, p2, p3, media;
+    int x, y, mdc, mmc;
 
-    do
-    {
+    // entrada de dados
+    x = lerNumPositivo('x');
+    y = lerNumPositivo('y');
 
-        opcao = lerOpcaoMenu();
+    // computacao
+    mdc = calcularMDC(x, y);
+    mmc = calcularMMC(x, y, mdc);
 
-        if (opcao == 1)
-        {
-
-            n1 = lerNota(1);
-            n2 = lerNota(2);
-
-            // computacao
-            media = calcularMediaAritmetica(n1, n2);
-
-            // resultado
-            resultado(media);
-        }
-        else if (opcao == 2)
-        {
-            // entrada de dados
-            n1 = lerNota(1);
-            p1 = lerPeso(1);
-
-            n2 = lerNota(2);
-            p2 = lerPeso(2);
-
-            n3 = lerNota(3);
-            p3 = lerPeso(3);
-
-            // computacao
-            media = calcularMediaPonderada(n1, p1, n2, p2, n3, p3);
-
-            // resultado
-            resultado(media);
-        }
-        else if (opcao == 3)
-        {
-            printf("Encerrando o programa...\n");
-        }
-        else
-        {
-            printf("Opcao invalida!! Escolha 1, 2 ou 3.\n");
-        }
-
-    } while (opcao != 3);
+    // resultado
+    resultado(x, y, mdc, mmc);
 
     return 0;
 }
