@@ -1,0 +1,84 @@
+#include <stdio.h>
+/*
+Autor: Alexandre
+Desenvolva um programa que receba um conjunto de números inteiros obrigatoriamente
+
+positivos e informe a quantidade de números de Fibonacci. A entrada de dados é
+
+encerrada mediante questionamento ao usuário.
+*/
+int lerNumPositivo()
+{
+    int x;
+    do
+    {
+        printf("Informe um numero inteiro: ");
+        scanf("%i", &x);
+
+        if (x <= 0)
+        {
+            printf("O numero dtem que ser positivo\n");
+        }
+
+    } while (x <= 0);
+
+    return x;
+}
+
+int ehFibonacci(int x)
+{
+    int a = 1, b = 1, prox;
+
+    if (x == 1)
+    {
+        return 1;
+    }
+
+    while (b < x)
+    {
+prox = a + b;
+a = b;
+b = prox;
+    }
+
+    if (b == x)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+void resultado(int qtdFibonacci)
+{
+    printf("\nQuantidade de numeros de Fibonacci informados: %i\n", qtdFibonacci);
+}
+
+int main()
+{
+    int x, qtdFibonacci = 0;
+    char continuar;
+
+    do
+    {
+        // entrada de dados
+        x = lerNumPositivo();
+
+        // computacao
+        if (ehFibonacci(x) == 1)
+        {
+            qtdFibonacci++;
+        }
+
+        printf("Deseja informar outro numero? (S/N): ");
+        scanf(" %c", &continuar);
+
+    } while (continuar == 'S' || continuar == 's');
+
+    // resultado
+    resultado(qtdFibonacci);
+
+    return 0;
+}
