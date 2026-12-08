@@ -1,0 +1,100 @@
+#include <stdio.h>
+/*
+Autor: Alexandre
+Desenvolver um programa que receba dois números x, y, obrigatoriamente positivos. Caso
+
+x seja maior ou igual y calcule e mostre a divisão inteira x÷y sem utilização de operadores
+
+de divisão. Caso x seja menor que y calcule e mostre a multiplicação x * y sem a utilização
+
+do operador de multiplicação.
+*/
+
+
+int lerNumPositivo(char nomeVar)
+{
+    int valor;
+    do
+    {
+        printf("Informe %c: ", nomeVar);
+        scanf("%i", &valor);
+
+        if (valor <= 0)
+        {
+            printf("%c deve ser positivo\n", nomeVar);
+        }
+
+    } while (valor <= 0);
+
+    return valor;
+}
+
+
+int divisaoInteira(int x, int y)
+{
+    int quociente = 0;
+
+    while (x >= y)
+    {
+        x = x - y;
+        quociente++;
+    }
+
+    return quociente;
+}
+
+
+int multiplicacao(int x, int y)
+{
+    int produto = 0, i;
+
+    for (i = 0; i < y; i++)
+    {
+        produto = produto + x;
+    }
+
+    return produto;
+}
+
+
+int computacao(int x, int y)
+{
+    if (x >= y)
+    {
+        return divisaoInteira(x, y);
+    }
+    else
+    {
+        return multiplicacao(x, y);
+    }
+}
+
+
+void resultado(int x, int y, int res)
+{
+    if (x >= y)
+    {
+        printf("Divisao inteira (%i / %i) = %i\n", x, y, res);
+    }
+    else
+    {
+        printf("Multiplicacao (%i * %i) = %i\n", x, y, res);
+    }
+}
+
+int main()
+{
+    int x, y, res;
+
+    //entrada de dados
+    x = lerNumPositivo('x');
+    y = lerNumPositivo('y');
+
+    // computacao
+    res = computacao(x, y);
+
+    // resultado
+    resultado(x, y, res);
+
+    return 0;
+}
