@@ -1,0 +1,64 @@
+#include <stdio.h>
+
+int lerNumInteiro()
+{
+    int x;
+
+    do
+    {
+        printf("Informe n: ");
+        scanf("%i", &x);
+
+        if (x < 0)
+        {
+            printf("n deve ser NAO NEGATIVO!!\n");
+        }
+
+    } while (x < 0);
+
+    return x;
+}
+
+int computacao(int x)
+{
+    int i, resto;
+
+    i = 0;
+
+    while (x != 0)
+    {
+        resto = x % 10;
+        i = i * 10 + resto;
+        x = x / 10;
+    }
+
+    return i;
+}
+
+void resultado(int n, int i)
+{
+    if (n == i)
+    {
+        printf("E um palindromo.\n");
+    }
+    else
+    {
+        printf("Nao e um palindromo.\n");
+    }
+}
+
+int main()
+{
+    int x, i;
+
+    // entrada de dados
+    x = lerNumInteiro();
+
+    // computacao
+    i = computacao(x);
+
+    // resultado
+    resultado(x, i);
+
+    return 0;
+}
