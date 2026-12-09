@@ -1,94 +1,149 @@
 #include <stdio.h>
+
 /*
 Autor: Alexandre
-Desenvolva um programa que receba um conjunto de números inteiros obrigatoriamente
-
-positivos e informe a quantidade de números de Fibonacci. A entrada de dados é
-
-encerrada mediante questionamento ao usuário.
+7. Desenvolver um programa que apresente o menu de opções a seguir:
+1. Média aritmética
+2. Média ponderada
+3. Sair
 */
-int lerNumPositivo()
+
+int lerOpcaoMenu()
 {
-    int x;
-    do
-    {
-        printf("Informe um numero inteiro: ");
-        scanf("%i", &x);
+    int opcao;
 
-        if (x <= 0)
-        {
-            printf("O numero tem que ser positivo\n");
-        }
+    printf("\nMenu de opcoes:\n");
+    printf("1. Media aritmetica\n");
+    printf("2. Media ponderada\n");
+    printf("3. Sair\n");
+    printf("Escolha uma opcao: ");
+    scanf("%i", &opcao);
 
-    } while (x <= 0);
-
-    return x;
+    return opcao;
 }
 
-int ehFibonacci(int x)
+float lerNota(int numeroNota)
 {
-    int a = 1, b = 1, prox;
+    float nota;
 
-    if (x == 1)
+    do
     {
-        return 1;
+        printf("Informe a nota %i: ", numeroNota);
+        scanf("%f", &nota);
+
+        if (nota < 0)
+        {
+            printf("A nota deve ser NAO NEGATIVA!!\n");
+        }
+
+    } while (nota < 0);
+
+    return nota;
+}
+
+float lerPeso(int numeroPeso)
+{
+    float peso;
+
+    do
+    {
+        printf("Informe o peso %i: ", numeroPeso);
+        scanf("%f", &peso);
+
+        if (peso <= 0)
+        {
+            printf("O peso deve ser POSITIVO (maior que zero)!!\n");
+        }
+
+    } while (peso <= 0);
+
+    return peso;
+}
+
+float calcularMediaAritmetica(float n1, float n2)
+{
+    return (n1 + n2) / 2.0;
+}
+
+float calcularMediaPonderada(float n1, float p1, float n2, float p2, float n3, float p3)
+{
+    return (n1 * p1 + n2 * p2 + n3 * p3) / (p1 + p2 + p3);
+}
+
+void resultado(float media)
+{
+    printf("Media calculada: %.f\n", media);
+}
+
+void opcaoMediaAritmetica()
+{
+    float n1, n2, media;
+
+
+    n1 = lerNota(1);
+    n2 = lerNota(2);
+
+
+    media = calcularMediaAritmetica(n1, n2);
+
+
+    resultado(media);
+}
+
+void opcaoMediaPonderada()
+{
+    float n1, n2, n3, p1, p2, p3, media;
+
+
+    n1 = lerNota(1);
+    p1 = lerPeso(1);
+
+    n2 = lerNota(2);
+    p2 = lerPeso(2);
+
+    n3 = lerNota(3);
+    p3 = lerPeso(3);
+
+
+    media = calcularMediaPonderada(n1, p1, n2, p2, n3, p3);
+
+
+    resultado(media);
+}
+
+void computacao(int opcao)
+{
+    if (opcao == 1)
+    {
+        opcaoMediaAritmetica();
     }
-
-    while (b < x)
+    else if (opcao == 2)
     {
-prox = a + b;
-a = b;
-b = prox;
+        opcaoMediaPonderada();
     }
-
-    if (b == x)
+    else if (opcao == 3)
     {
-        return 1;
+        printf("Encerrando o programa...\n");
     }
     else
     {
-        return 0;
+        printf("Opcao invalida!! Escolha 1, 2 ou 3.\n");
     }
-}
-
-int processaEntrada()
-{
-    int  x,qtdFibonacci=0;
-    char continuar;
-
-    do{
-     x = lerNumPositivo();
-    if (ehFibonacci(x) == 1)
-        {
-            qtdFibonacci++;
-        }
-
-        printf("Deseja informar outro numero? (S/N): ");
-        scanf(" %c", &continuar);
-
-    } while (continuar == 'S' || continuar == 's');
-    return qtdFibonacci;
-}
-
-void resultado(int qtdFibonacci)
-{
-    printf("\nQuantidade de numeros de Fibonacci informados: %i\n", qtdFibonacci);
 }
 
 int main()
 {
-    int x, qtdFibonacci;
-    char continuar;
+    int opcao;
 
+    do
+    {
+        // entrada de dados
+        opcao = lerOpcaoMenu();
 
-        // computacao e entrada de dados
-       qtdFibonacci = processaEntrada();
+        // computacao
+        computacao(opcao);
 
-    // resultado
-
-    resultado(qtdFibonacci);
+    } while (opcao != 3);
 
     return 0;
 }
-
-
