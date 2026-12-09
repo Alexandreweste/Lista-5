@@ -1,5 +1,9 @@
 #include <stdio.h>
-
+/*
+Autor: Alexandre
+Desenvolva um programa que receba um número inteiro e informe se ele é ou não
+palíndromo.
+*/
 int lerNumInteiro()
 {
     int x;
