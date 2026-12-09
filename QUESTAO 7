@@ -1,145 +1,94 @@
 #include <stdio.h>
-
 /*
-Autor:Alexandre
-7. Desenvolver um programa que apresente o menu de opções a seguir:
+Autor: Alexandre
+Desenvolva um programa que receba um conjunto de números inteiros obrigatoriamente
 
-Menu de opções:
+positivos e informe a quantidade de números de Fibonacci. A entrada de dados é
 
-Média aritmética
-Média ponderada
-Sair
-O programa deve realizar as seguintes ações para cada uma das opções do menu:
-
-Na opção 1: receber duas notas, calcular e mostrar a média aritmética.
-
-Na opção 2: receber três notas e seus respectivos pesos, calcular e mostrar a média
-
-ponderada.
-
-Na opção 3: sair do programa.
+encerrada mediante questionamento ao usuário.
 */
-
-int lerOpcaoMenu()
+int lerNumPositivo()
 {
-    int opcao;
-
-    printf("\nMenu de opcoes:\n");
-    printf("1. Media aritmetica\n");
-    printf("2. Media ponderada\n");
-    printf("3. Sair\n");
-    printf("Escolha uma opcao: ");
-    scanf("%i", &opcao);
-
-    return opcao;
-}
-
-
-float lerNota(int numeroNota)
-{
-    float nota;
-
+    int x;
     do
     {
-        printf("Informe a nota %i: ", numeroNota);
-        scanf("%f", &nota);
+        printf("Informe um numero inteiro: ");
+        scanf("%i", &x);
 
-        if (nota < 0)
+        if (x <= 0)
         {
-            printf("A nota deve ser NAO NEGATIVA!!\n");
+            printf("O numero tem que ser positivo\n");
         }
 
-    } while (nota < 0);
+    } while (x <= 0);
 
-    return nota;
+    return x;
 }
 
-
-float lerPeso(int numeroPeso)
+int ehFibonacci(int x)
 {
-    float peso;
+    int a = 1, b = 1, prox;
 
-    do
+    if (x == 1)
     {
-        printf("Informe o peso %i: ", numeroPeso);
-        scanf("%f", &peso);
+        return 1;
+    }
 
-        if (peso <= 0)
+    while (b < x)
+    {
+prox = a + b;
+a = b;
+b = prox;
+    }
+
+    if (b == x)
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int processaEntrada()
+{
+    int  x,qtdFibonacci=0;
+    char continuar;
+
+    do{
+     x = lerNumPositivo();
+    if (ehFibonacci(x) == 1)
         {
-            printf("O peso deve ser POSITIVO (maior que zero)!!\n");
+            qtdFibonacci++;
         }
 
-    } while (peso <= 0);
+        printf("Deseja informar outro numero? (S/N): ");
+        scanf(" %c", &continuar);
 
-    return peso;
+    } while (continuar == 'S' || continuar == 's');
+    return qtdFibonacci;
 }
 
-
-float calcularMediaAritmetica(float n1, float n2)
+void resultado(int qtdFibonacci)
 {
-    return (n1 + n2) / 2.0;
-}
-
-float calcularMediaPonderada(float n1, float p1, float n2, float p2, float n3, float p3)
-{
-    return (n1 * p1 + n2 * p2 + n3 * p3) / (p1 + p2 + p3);
-}
-
-void resultado(float media)
-{
-    printf("Media calculada: %.2f\n", media);
+    printf("\nQuantidade de numeros de Fibonacci informados: %i\n", qtdFibonacci);
 }
 
 int main()
 {
-    int opcao;
-    float n1, n2, n3, p1, p2, p3, media;
+    int x, qtdFibonacci;
+    char continuar;
 
-    do
-    {
 
-        opcao = lerOpcaoMenu();
+        // computacao e entrada de dados
+       qtdFibonacci = processaEntrada();
 
-        if (opcao == 1)
-        {
+    // resultado
 
-            n1 = lerNota(1);
-            n2 = lerNota(2);
-
-            // computacao
-            media = calcularMediaAritmetica(n1, n2);
-
-            // resultado
-            resultado(media);
-        }
-        else if (opcao == 2)
-        {
-            // entrada de dados
-            n1 = lerNota(1);
-            p1 = lerPeso(1);
-
-            n2 = lerNota(2);
-            p2 = lerPeso(2);
-
-            n3 = lerNota(3);
-            p3 = lerPeso(3);
-
-            // computacao
-            media = calcularMediaPonderada(n1, p1, n2, p2, n3, p3);
-
-            // resultado
-            resultado(media);
-        }
-        else if (opcao == 3)
-        {
-            printf("Encerrando o programa...\n");
-        }
-        else
-        {
-            printf("Opcao invalida!! Escolha 1, 2 ou 3.\n");
-        }
-
-    } while (opcao != 3);
+    resultado(qtdFibonacci);
 
     return 0;
 }
+
+
