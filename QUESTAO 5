@@ -51,10 +51,19 @@ b = prox;
     }
 }
 
+int continuar()
+{
+    int resp;
+    printf("Deseja continuar[digite 1]: ");
+    scanf("%i",&resp);
+    return resp;
+}
+
+
 int processaEntrada()
 {
     int  x,qtdFibonacci=0;
-    char continuar;
+
 
     do{
      x = lerNumPositivo();
@@ -63,10 +72,7 @@ int processaEntrada()
             qtdFibonacci++;
         }
 
-        printf("Deseja informar outro numero? (S/N): ");
-        scanf(" %c", &continuar);
-
-    } while (continuar == 'S' || continuar == 's');
+    } while (continuar()==1);
     return qtdFibonacci;
 }
 
@@ -84,11 +90,10 @@ int main()
         // computacao e entrada de dados
        qtdFibonacci = processaEntrada();
 
+
     // resultado
 
     resultado(qtdFibonacci);
 
     return 0;
 }
-
-
