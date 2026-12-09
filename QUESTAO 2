@@ -1,5 +1,10 @@
 #include <stdio.h>
-
+/*
+Autor:Alexandre
+Desenvolver um programa que receba dois valores inteiros x e y, obrigatoriamente
+positivos, e mostre o resultado x sem utilizar função interna da linguagem, isto é, a
+potência deve ser calculada através de multiplicações.
+*/
 int lerNumInteiro()
 {
     int x;
