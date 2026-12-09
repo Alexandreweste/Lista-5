@@ -50,7 +50,13 @@ b = prox;
         return 0;
     }
 }
-
+int continuar()
+{
+    int resp;
+    printf("Deseja continuar[digite 1]: ");
+    scanf("%i",&resp);
+    return resp;
+}
 void resultado(int qtdFibonacci)
 {
     printf("\nQuantidade de numeros de Fibonacci informados: %i\n", qtdFibonacci);
@@ -59,7 +65,7 @@ void resultado(int qtdFibonacci)
 int main()
 {
     int x, qtdFibonacci = 0;
-    char continuar;
+    int continuar();
 
     do
     {
@@ -72,10 +78,7 @@ int main()
             qtdFibonacci++;
         }
 
-        printf("Deseja informar outro numero? (S/N): ");
-        scanf(" %c", &continuar);
-
-    } while (continuar == 'S' || continuar == 's');
+    }while (continuar()==1);
 
     // resultado
     resultado(qtdFibonacci);
