@@ -17,7 +17,7 @@ int lerNumPositivo()
 
         if (x <= 0)
         {
-            printf("O numero dtem que ser positivo\n");
+            printf("O numero tem que ser positivo\n");
         }
 
     } while (x <= 0);
@@ -51,7 +51,7 @@ b = prox;
     }
 }
 
-int computacao()
+int processaEntrada()
 {
     int  x,qtdFibonacci=0;
     char continuar;
@@ -81,14 +81,10 @@ int main()
     char continuar;
 
 
-        // entrada de dados
-        x = lerNumPositivo();
-
-        // computacao
-        int computacao();
+        // computacao e entrada de dados
+       qtdFibonacci = processaEntrada();
 
     // resultado
-    qtdFibonacci = computacao();
 
     resultado(qtdFibonacci);
 
