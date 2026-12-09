@@ -1,54 +1,44 @@
 #include <stdio.h>
 /*
 Autor: Alexandre
-Construir um programa que receba um conjunto de números inteiros e informe o sucessor
+Desenvolva um programa que receba um conjunto de números inteiros obrigatoriamente
 
-primo do maior número de Fibonacci. Deve-se assegurar que números sejam não
+positivos e informe a quantidade de números de Fibonacci. A entrada de dados é
 
-negativos. Lembrar que a série de Fibonacci é formada pela sequência: 0, 1, 1, 2, 3, 5, 8,
-
-13, 21, 34, ... Assim, se o maior número de Fibonacci em conjunto de números é 21, seu
-
-sucessor primo é 23. A digitação dos dados é encerrada mediante questionamento ao
-
-usuário.
-
+encerrada mediante questionamento ao usuário.
 */
-
-int lerNumInteiro()
+int lerNumPositivo()
 {
     int x;
-
     do
     {
-        printf("Informe n: ");
+        printf("Informe um numero inteiro: ");
         scanf("%i", &x);
 
-        if (x < 0)
+        if (x <= 0)
         {
-            printf("n deve ser NAO NEGATIVO!!\n");
+            printf("O numero dtem que ser positivo\n");
         }
 
-    } while (x < 0);
+    } while (x <= 0);
 
     return x;
 }
 
-
 int ehFibonacci(int x)
 {
-    int a = 0, b = 1, prox;
+    int a = 1, b = 1, prox;
 
-    if (x == 0 || x == 1)
+    if (x == 1)
     {
         return 1;
     }
 
     while (b < x)
     {
-        prox = a + b;
-        a = b;
-        b = prox;
+prox = a + b;
+a = b;
+b = prox;
     }
 
     if (b == x)
@@ -61,81 +51,48 @@ int ehFibonacci(int x)
     }
 }
 
-
-int ehPrimo(int n)
+int computacao()
 {
-    int i;
-
-    if (n < 2)
-    {
-        return 0;
-    }
-
-    for (i = 2; i * i <= n; i++)
-    {
-        if (n % i == 0)
-        {
-            return 0;
-        }
-    }
-
-    return 1;
-}
-
-
-int sucessorPrimo(int n)
-{
-    int candidato = n + 1;
-
-    while (ehPrimo(candidato) == 0)
-    {
-        candidato++;
-    }
-
-    return candidato;
-}
-
-
-void resultado(int maiorFib)
-{
-    if (maiorFib == -1)
-    {
-        printf("\nNenhum numero de Fibonacci foi informado.\n");
-    }
-    else
-    {
-        printf("\nMaior numero de Fibonacci informado: %i\n", maiorFib);
-        printf("Sucessor primo: %i\n", sucessorPrimo(maiorFib));
-    }
-}
-
-int main()
-{
-    int x, maiorFib = -1;
+    int  x,qtdFibonacci=0;
     char continuar;
 
-    do
-    {
-
-        x = lerNumInteiro();
-
-
-        if (ehFibonacci(x) == 1)
+    do{
+     x = lerNumPositivo();
+    if (ehFibonacci(x) == 1)
         {
-            if (x > maiorFib)
-            {
-                maiorFib = x;
-            }
+            qtdFibonacci++;
         }
-
 
         printf("Deseja informar outro numero? (S/N): ");
         scanf(" %c", &continuar);
 
     } while (continuar == 'S' || continuar == 's');
+    return qtdFibonacci;
+}
+
+void resultado(int qtdFibonacci)
+{
+    printf("\nQuantidade de numeros de Fibonacci informados: %i\n", qtdFibonacci);
+}
+
+int main()
+{
+    int x, qtdFibonacci;
+    char continuar;
+
+
+        // entrada de dados
+        x = lerNumPositivo();
+
+        // computacao
+        int computacao();
 
     // resultado
-    resultado(maiorFib);
+    qtdFibonacci = computacao();
+
+    resultado(qtdFibonacci);
 
     return 0;
 }
+
+
